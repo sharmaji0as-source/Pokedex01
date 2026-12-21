@@ -1,0 +1,69 @@
+body{
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    background-color: rgb(213, 189, 160);
+}
+.search input{
+    font-size: 13px;
+    border-radius: 9px;
+    padding: 10px;
+    border: 2px solid rgb(29, 182, 141);
+}
+.search button{
+    cursor: pointer;
+    border: 2px solid rgb(124, 19, 91);
+    border-radius: 20px;
+    color: rgb(108, 43, 3);
+    padding: 10px;
+    font-weight: bold;
+    color: black;
+}
+.search button:hover{
+    background-color: aqua;
+
+}
+.card{
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 22px;
+    border-radius: 32px;
+    background: white;
+    box-shadow:rgba(red, green, blue, alpha);
+}
+.card img{
+    width: 150px;
+}
+.type{
+    background-color: rgb(218, 153, 107);
+    color: black;
+    border-radius: 4px;
+    padding: 3px;
+}
+.electric{
+    color: aqua;
+
+}
+.ability{
+    display: inline-block;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 5px;
+    background-color: rgb(150, 93, 203);
+
+}
+.card ul{
+    list-style: none;
+    padding: 0px;
+    border-bottom: 7px;
+}
+li{
+    color: rgb(30, 188, 135);
+    padding: 2px;
+    list-style: none;
+    border-bottom: 6px;
+}
+.error{
+    color: red;
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokedex App</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <h1>Pokedex App</h1>
+    <form method="get" class="search">
+        <input type="text" name="name" value="{{ name }}">
+        <button type="submit"> Search </button>
+    </form>
+    {% if error %}
+
+    <p class="error"> {{ error }}</p>
+        
+    {% endif %}
+
+    {% if pokemon %}
+    <div class="card">
+
+    <img src="{{ pokemon.image }}" alt="{{ pokemon.name }}">
+    <p>{{ pokemon.name }}</p>
+    <p> Height: {{ pokemon.height }}</p>
+    <p> Weight: {{ pokemon.weight }}</p>
+    
+
+    <h3> Types</h3> 
+
+    {% for t in pokemon.types %}
+        <span class="type ">{{ t }}</span>
+    {% endfor %}
+
+    <h3> Abilities </h3>
+
+    {% for a in pokemon.abilities %}
+        <span class="ability"> {{ a }}</span>
+    {% endfor %}
+
+    <h3> Stats </h3>
+
+    <ul>
+    {% for s in pokemon.stats %}
+            <li> {{ s.name }},{{ s.value }}</li>        
+    {% endfor %}
+    </ul>
+
+    </div>
+    {% endif %}
+
+</body>
+</html>
