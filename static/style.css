@@ -67,3 +67,16 @@ li{
 .error{
     color: red;
 }
+.compare{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+.card{
+    margin: 0px;
+}
+.higher{
+    font-weight: bold;
+    color: green;
+}

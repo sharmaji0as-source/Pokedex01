@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokedex App</title>
+    <link rel="stylesheet" href="{{url_for('static', filename = 'style.css')}}">
+</head>
+<body>
+    <h1> New Compare Page</h1>
+    <form method="get" class="search">
+        <input type="text" name="name1" value="{{name1}}" placeholder="pokemon1">
+        <input type="text" name="name2" value="{{name2}}" placeholder="pokemon2">
+        <button type="submit"> Compare </button>
+        
+    </form>
+    <a href="{{url_for('index')}}">Index</a>
+    {% if error1 %}
+    <p class="error">{{ error1 }}</p>
+    {% endif %}
+
+    {% if error2 %}
+    <p class="error">{{ error2 }}</p>
+    {% endif %}
+    
+    <div class="compare">
+
+    {% if pokemon1 %}
+    <div class="card">
+
+    <img src="{{ pokemon1.image }}" alt="{{ pokemon1.name }}">
+    <p>{{ pokemon1.name }}</p>
+    <p> Height: {{ pokemon1.height }}</p>
+    <p> Weight: {{ pokemon1.weight }}</p>
+    
+
+    <h3> Types</h3> 
+
+    {% for t in pokemon1.types %}
+        <span class="type {{ t }}">{{ t }}</span>
+    {% endfor %}
+
+    <h3> Abilities </h3>
+
+    {% for a in pokemon1.abilities %}
+        <span class="ability"> {{ a }}</span>
+    {% endfor %}
+
+    <h3> Stats </h3>
+
+    <ul>
+    {% for s in pokemon1.stats %}
+            <li class="{% if pokemon2 and s.value > pokemon2.stats[loop.index0].value %} higher {% endif %}"> {{ s.name }}:{{ s.value }}</li>        
+    {% endfor %}
+    </ul>
+
+    </div>
+    {% endif %}
+
+    {% if pokemon2 %}
+    <div class="card">
+
+    <img src="{{ pokemon2.image }}" alt="{{ pokemon2.name }}">
+    <p>{{ pokemon2.name }}</p>
+    <p> Height: {{ pokemon2.height }}</p>
+    <p> Weight: {{ pokemon2.weight }}</p>
+    
+
+    <h3> Types</h3> 
+
+    {% for t in pokemon2.types %}
+        <span class="type {{ t }}">{{ t }}</span>
+    {% endfor %}
+
+    <h3> Abilities </h3>
+
+    {% for a in pokemon2.abilities %}
+        <span class="ability"> {{ a }}</span>
+    {% endfor %}
+
+    <h3> Stats </h3>
+
+    <ul>
+    {% for s in pokemon2.stats %}
+            <li class="{% if pokemon1 and s.value > pokemon1.stats[loop.index0].value %} higher {% endif %}"> {{ s.name }}:{{ s.value }}</li>        
+    {% endfor %}
+    </ul>
+
+    </div>
+    {% endif %}
+    </div>
+
+</body>
+</html>
