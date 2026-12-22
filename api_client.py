@@ -1,13 +1,19 @@
 import requests
 BASE_URL = "https://pokeapi.co/api/v2/pokemon"
+cache = {}
 
 class PokemonApiError (Exception):
     pass
 
+
 def get_pokemon(name):
     name = name.strip().lower()
     if not name:
-        None
+        return None
+    if name in cache:
+        print("Cache se mila hai !")
+        return cache[name]
+        
     url = f"{BASE_URL}/{name}"
 
     try:
@@ -19,7 +25,7 @@ def get_pokemon(name):
     
         response.raise_for_status()
         data = response.json()
-        return{
+        result ={
             "name":data['name'],
             "height":data['height'],
             "weight":data['weight'],
@@ -28,10 +34,13 @@ def get_pokemon(name):
             "abilities":[a['ability']['name'] for a in data['abilities']],
             "stats": [{'name': s['stat']['name'],'value': s['base_stat']} for s in data ['stats']],
         }
+        cache[name] = result
+        return result
     except requests.exceptions.RequestException:
-        raise PokemonApiError("glt hai ","error")
+        raise PokemonApiError("API se jwab nahi mila !")
 
 print (get_pokemon("Pikachu "))
+#print (get_pokemon(" "))
     
 
 
