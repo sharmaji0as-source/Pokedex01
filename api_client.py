@@ -11,7 +11,6 @@ def get_pokemon(name):
     if not name:
         return None
     if name in cache:
-        print("Cache se mila hai !")
         return cache[name]
         
     url = f"{BASE_URL}/{name}"
@@ -39,9 +38,7 @@ def get_pokemon(name):
     except requests.exceptions.RequestException:
         raise PokemonApiError("API se jwab nahi mila !")
 
-print (get_pokemon("Pikachu "))
-#print (get_pokemon(" "))
-    
+
 
 
     
