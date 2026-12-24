@@ -9,7 +9,6 @@ A web app built with Flask. You can search a Pokémon by name and see its image,
 ## Screenshots
 
 ![Search page](screenshots/search.png)
-
 ![Compare page](Screenshots\compare.png)
 
 ## Features
